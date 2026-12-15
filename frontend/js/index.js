@@ -5,7 +5,9 @@ const onlyAvailableEl = document.getElementById("only-available");
 function offerBadge(offer) {
   if (offer.is_expired) return '<span class="badge expired">Expired</span>';
   if (offer.available_portions === 0) return '<span class="badge expired">Sold out</span>';
-  return '<span class="badge sale">-' + discountPercent(offer) + "%</span>";
+  let badge = '<span class="badge sale">-' + discountPercent(offer) + "%</span>";
+  if (offer.available_portions <= 2) badge += ' <span class="badge low">Only ' + offer.available_portions + " left</span>";
+  return badge;
 }
 
 function offerCard(offer, index) {
