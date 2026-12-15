@@ -103,15 +103,13 @@ function showSkeleton(el, kind, count) {
 }
 
 function countUp(el, value, format) {
-  const duration = 900;
-  const start = performance.now();
-  function frame(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = format(Math.round(value * eased));
-    if (progress < 1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  let step = 0;
+  const steps = 30;
+  const timer = setInterval(() => {
+    step++;
+    el.textContent = format(Math.round((value * step) / steps));
+    if (step >= steps) clearInterval(timer);
+  }, 30);
 }
 
 async function loadMe() {
