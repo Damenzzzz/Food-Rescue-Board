@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Rescue — Bakery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Evening pastries up to 60% off</h1>
+        <p>Sweet Rescue is a bakery that does not throw food away. Everything left unsold during the day goes on the evening showcase at a discount. Reserve online and pick it up at the counter with your code.</p>
+        <a class="btn" href="#showcase">View showcase</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🥐</span><span>🍰</span><span>🧁</span><span>🍩</span></div>
+    </section>
+
+    <section class="steps" aria-label="How it works">
+      <div class="step"><b>1</b>The baker posts today's surplus with a photo and a discount</div>
+      <div class="step"><b>2</b>You reserve the number of portions you need</div>
+      <div class="step"><b>3</b>Show your code at the counter and pick up before the deadline</div>
+    </section>
+
+    <section id="showcase">
+      <div class="section-title"><h2>Today's showcase</h2></div>
+      <div class="toolbar">
+        <label for="search" class="visually-hidden">Search</label>
+        <input type="search" id="search" placeholder="Search: croissant, cheesecake...">
+        <label><input type="checkbox" id="only-available" checked> Available only</label>
+      </div>
+      <div id="offers" class="grid"></div>
+    </section>
+  </main>
+  <footer>Sweet Rescue · CSS 225 Final Project · Team 17</footer>
+  <script src="js/app.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
