@@ -6,36 +6,30 @@ from app.schemas.stats import StatsOut, TopOffer
 
 
 def get_stats(db: Session) -> StatsOut:
-    collected = Reservation.status == "collected"
-    revenue_sum = func.sum(Reservation.quantity * Reservation.unit_price)
-    portions_sum = func.sum(Reservation.quantity)
+    collected = db.scalars(select(Reservation).where(Reservation.status == "collected")).all()
 
-    revenue, portions = db.execute(
-        select(func.coalesce(revenue_sum, 0), func.coalesce(portions_sum, 0)).where(collected)
-    ).one()
+    revenue = 0
+    portions = 0
+    by_offer = {}
+    for r in collected:
+        revenue += r.quantity * r.unit_price
+        portions += r.quantity
+        if r.offer_id not in by_offer:
+            by_offer[r.offer_id] = {"title": r.offer.title, "portions": 0, "revenue": 0}
+        by_offer[r.offer_id]["portions"] += r.quantity
+        by_offer[r.offer_id]["revenue"] += r.quantity * r.unit_price
 
-    active_reservations = db.scalar(
-        select(func.count()).select_from(Reservation).where(Reservation.status == "active")
-    )
+    top = sorted(by_offer.values(), key=lambda item: item["portions"], reverse=True)[:5]
+
+    active_reservations = db.scalar(select(func.count(Reservation.id)).where(Reservation.status == "active"))
     active_offers = db.scalar(
-        select(func.count())
-        .select_from(Offer)
-        .where(Offer.available_portions > 0, Offer.pickup_deadline > func.now())
+        select(func.count(Offer.id)).where(Offer.available_portions > 0, Offer.pickup_deadline > func.now())
     )
-
-    top_rows = db.execute(
-        select(Offer.title, portions_sum, revenue_sum)
-        .join(Reservation, Reservation.offer_id == Offer.id)
-        .where(collected)
-        .group_by(Offer.id, Offer.title)
-        .order_by(portions_sum.desc())
-        .limit(5)
-    ).all()
 
     return StatsOut(
         revenue=revenue,
         collected_portions=portions,
         active_reservations=active_reservations,
         active_offers=active_offers,
-        top_offers=[TopOffer(title=t, portions=p, revenue=r) for t, p, r in top_rows],
+        top_offers=[TopOffer(**item) for item in top],
     )

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, computed_field
 
@@ -7,7 +7,7 @@ Status = Literal["active", "cancelled", "collected"]
 
 
 class ReservationCreate(BaseModel):
-    quantity: Annotated[StrictInt, Field(gt=0, le=1000)]
+    quantity: StrictInt = Field(gt=0, le=1000)
 
 
 class ReservationOffer(BaseModel):
